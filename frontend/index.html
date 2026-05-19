@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Colombia Comparte</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="brand-pill">Chatbot RAG básico</div>
+        <h1>Colombia Comparte</h1>
+        <p>
+          Pregunta sobre programas, colaboración, impacto, contacto y públicos de la fundación.
+        </p>
+      </section>
+
+      <section class="chat-shell" aria-label="Chatbot">
+        <header class="chat-header">
+          <div>
+            <strong>Asistente Colombia Comparte</strong>
+            <span>Responde con base en los chunks del proyecto</span>
+          </div>
+          <div class="status" id="statusBadge">Verificando backend…</div>
+        </header>
+
+        <div class="suggestions" id="suggestions"></div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <article class="message bot">
+            <div class="bubble">
+              ¡Hola! Estoy listo para ayudarte. Puedes escribir una pregunta o elegir una sugerencia.
+            </div>
+          </article>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <label class="sr-only" for="questionInput">Escribe tu pregunta</label>
+          <textarea
+            id="questionInput"
+            rows="1"
+            maxlength="1200"
+            placeholder="Ejemplo: ¿Qué es EDIFICA?"
+            required
+          ></textarea>
+          <button type="submit" id="sendButton">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <template id="sourceTemplate">
+      <details class="source-card">
+        <summary></summary>
+        <p class="source-meta"></p>
+        <p class="source-text"></p>
+      </details>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
