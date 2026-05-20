@@ -1,9 +1,36 @@
 # Chatbot RAG básico - Colombia Comparte
 
-Esta carpeta trae una base funcional de **frontend + backend** para un chatbot de Colombia Comparte.  
-La lógica central se mantiene muy cercana al notebook RAG: chunks, `texto_completo`, embeddings normalizados, recuperación semántica y `top_k=3`.
+Base funcional de **frontend + backend** para un chatbot de **Colombia Comparte**, construido con una lógica de recuperación semántica tipo **RAG**.
 
-## Qué incluye
+El sistema permite realizar preguntas desde una interfaz web y responder a partir de información previamente organizada en chunks, usando embeddings normalizados y recuperación de contexto con `top_k=3`.
+
+---
+
+## Características principales
+
+- Frontend web sencillo y funcional.
+- Backend en Python con API REST.
+- Recuperación semántica de información.
+- Uso de embeddings con `paraphrase-multilingual-MiniLM-L12-v2`.
+- Reconstrucción automática del índice cuando cambian los datos.
+- Soporte para FAISS y alternativa con NumPy.
+- Scripts de ejecución rápida para Windows.
+
+---
+
+## Tecnologías utilizadas
+
+- **Python 3.10+**
+- **FastAPI**
+- **Uvicorn**
+- **Sentence Transformers**
+- **FAISS / NumPy**
+- **HTML, CSS y JavaScript**
+- **Visual Studio Code**
+
+---
+
+## Estructura del proyecto
 
 ```text
 chatbot_colombia_comparte_base/
@@ -34,94 +61,150 @@ chatbot_colombia_comparte_base/
 └── run_frontend_windows.ps1
 ```
 
-## Requisitos
+---
 
-- Python 3.10 o superior.
-- Visual Studio Code.
-- Internet la primera vez que se cargue el modelo `paraphrase-multilingual-MiniLM-L12-v2`.
-- No necesitas Node ni npm para este frontend.
+## Requisitos previos
 
-## Abrir correctamente en Visual Studio Code
+Antes de ejecutar el proyecto, asegúrate de tener instalado:
 
-1. Descomprime la carpeta.
-2. Abre VS Code.
-3. Ve a **File > Open Workspace from File...**
-4. Selecciona `chatbot_colombia_comparte.code-workspace`.
+- **Python 3.10 o superior**
+- **Visual Studio Code**
+- **Conexión a internet** durante la primera ejecución
 
-También puedes abrir directamente la carpeta completa, pero el archivo de workspace ya deja todo más ordenado.
+> No es necesario instalar Node.js ni npm.  
+> El frontend se ejecuta con un servidor local de Python.
 
-## Opción rápida en Windows
+---
 
-Desde PowerShell, estando en la carpeta raíz:
+## Abrir el proyecto
 
-```powershell
-.\setup_windows.ps1
+1. Descomprime la carpeta del proyecto.
+2. Abre **Visual Studio Code**.
+3. Selecciona:
+
+```text
+File > Open Workspace from File...
 ```
 
-Luego abre **dos terminales** en VS Code.
+4. Abre el archivo:
 
-Terminal 1:
-
-```powershell
-.\run_backend_windows.ps1
+```text
+chatbot_colombia_comparte.code-workspace
 ```
 
-Terminal 2:
+---
 
-```powershell
-.\run_frontend_windows.ps1
+## Ejecución rápida en Windows
+
+### 1. Abrir una terminal en la carpeta raíz
+
+La terminal debe estar ubicada en la carpeta principal del proyecto, donde se encuentran:
+
+```text
+setup_windows.ps1
+run_backend_windows.ps1
+run_frontend_windows.ps1
 ```
 
-Después abre:
+---
 
-- Frontend: `http://127.0.0.1:5500`
-- Backend Swagger: `http://127.0.0.1:8000/docs`
+### 2. Permitir la ejecución de scripts
 
-### Si PowerShell bloquea scripts
-
-Ejecuta antes:
+Si PowerShell bloquea los archivos `.ps1`, ejecuta:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-## Opción manual paso a paso
+> Este permiso solo se aplica a la terminal actual.
 
-### 1. Backend
+---
 
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+### 3. Preparar el entorno
 
-Cuando el backend inicie por primera vez:
-
-- descarga el modelo,
-- genera embeddings,
-- crea el índice,
-- guarda artefactos en `backend/storage/`.
-
-### 2. Frontend
-
-En otra terminal:
+Ejecuta:
 
 ```powershell
-cd frontend
-python -m http.server 5500
+.\setup_windows.ps1
 ```
 
-Abre:
+Este script instala las dependencias necesarias y deja preparado el backend.
+
+---
+
+### 4. Iniciar el backend
+
+En la primera terminal, ejecuta:
+
+```powershell
+.\run_backend_windows.ps1
+```
+
+Durante la primera ejecución, el sistema puede tardar un poco porque:
+
+- descarga el modelo de embeddings;
+- genera los embeddings;
+- construye el índice de búsqueda;
+- guarda los artefactos en `backend/storage/`.
+
+Cuando el backend esté activo, podrás acceder a:
+
+```text
+http://127.0.0.1:8000
+```
+
+Documentación interactiva de la API:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+### 5. Iniciar el frontend
+
+Abre una **segunda terminal** en la carpeta raíz del proyecto y ejecuta:
+
+```powershell
+.\run_frontend_windows.ps1
+```
+
+Luego abre en tu navegador:
 
 ```text
 http://127.0.0.1:5500
 ```
 
-## Preguntas para probar
+---
+
+## Resumen rápido de ejecución
+
+### Terminal 1
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\setup_windows.ps1
+.\run_backend_windows.ps1
+```
+
+### Terminal 2
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\run_frontend_windows.ps1
+```
+
+### Navegador
+
+```text
+http://127.0.0.1:5500
+```
+
+---
+
+## Preguntas sugeridas para probar
+
+Puedes interactuar con el chatbot usando preguntas como:
 
 - ¿Qué es la pobreza oculta?
 - ¿Cómo puedo ser voluntario o mentor?
@@ -130,27 +213,29 @@ http://127.0.0.1:5500
 - ¿Cómo contactar a Colombia Comparte?
 - ¿Qué es el programa EDIFICA?
 
-## Endpoints del backend
+---
 
-### Estado
+## API del backend
 
-```text
+### Estado del servicio
+
+```http
 GET /health
 ```
 
-### Sugerencias
+### Sugerencias de preguntas
 
-```text
+```http
 GET /api/suggestions
 ```
 
 ### Chat
 
-```text
+```http
 POST /api/chat
 ```
 
-Body de ejemplo:
+Ejemplo de solicitud:
 
 ```json
 {
@@ -159,24 +244,44 @@ Body de ejemplo:
 }
 ```
 
-## Cómo cambiar el contenido del chatbot
+---
 
-1. Edita `backend/data/chunks_colombia_comparte.csv`.
-2. Conserva las columnas:
-   - `id`
-   - `texto`
-   - `seccion`
-   - `fuente`
-3. Reinicia el backend.
+## Actualizar el contenido del chatbot
 
-El sistema detecta cambios en el CSV y reconstruye el índice.
+Para modificar la información utilizada por el sistema:
 
-## Nota importante sobre FAISS
+1. Edita el archivo:
 
-La base intenta usar FAISS, igual que el notebook.  
-Si FAISS no está disponible al importar, la búsqueda cae a un modo de similitud con NumPy para que la app no quede inutilizable.
+```text
+backend/data/chunks_colombia_comparte.csv
+```
 
-## Siguiente mejora natural
+2. Conserva obligatoriamente las columnas:
 
-La guía menciona que el siguiente paso es una función `generate_answer()` con un modelo generativo.  
-Esta base ya separa bien la recuperación para que luego puedas reemplazar el método `answer()` por una generación con Qwen sin rehacer el frontend.
+```text
+id
+texto
+seccion
+fuente
+```
+
+3. Guarda los cambios.
+4. Reinicia el backend.
+
+El sistema detectará automáticamente la modificación y reconstruirá el índice de búsqueda.
+
+---
+
+## Nota sobre FAISS
+
+El proyecto intenta usar **FAISS** para realizar recuperación vectorial de forma eficiente.
+
+Si FAISS no está disponible en el entorno, la aplicación utiliza una alternativa basada en **NumPy**, permitiendo que el chatbot continúe funcionando correctamente.
+
+---
+
+## Mejora futura
+
+La arquitectura del proyecto ya está preparada para incorporar una función de generación de respuestas, por ejemplo mediante un modelo como **Qwen**.
+
+Esto permitiría pasar de una respuesta basada principalmente en recuperación de contexto a una respuesta más conversacional, sin necesidad de rehacer el frontend.
