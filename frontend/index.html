@@ -1,62 +1,161 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chatbot Colombia Comparte</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <main class="page">
-      <section class="hero">
-        <div class="brand-pill">Chatbot RAG básico</div>
-        <h1>Colombia Comparte</h1>
-        <p>
-          Pregunta sobre programas, colaboración, impacto, contacto y públicos de la fundación.
-        </p>
-      </section>
 
-      <section class="chat-shell" aria-label="Chatbot">
-        <header class="chat-header">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot RAG · Colombia Comparte</title>
+  <meta name="description"
+    content="Chatbot inteligente con tecnología RAG para Colombia Comparte. Pregunta sobre los programas EDIFICA, TOP SPEAKERS, NODUS y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Animated background particles -->
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="./assets/logo.jpeg" alt="Latinoamérica Comparte" class="sidebar-logo" id="sidebarLogo" />
+        <h2 class="sidebar-title">Colombia Comparte</h2>
+        <p class="sidebar-subtitle">Asistente RAG Inteligente</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Programas clave">
+        <span class="nav-label">Programas Clave</span>
+        <button class="nav-item" data-question="¿Qué es el programa EDIFICA y cómo funciona?" id="navEdifica">
+          <span class="nav-icon nav-icon--edifica">🏗️</span>
           <div>
-            <strong>Asistente Colombia Comparte</strong>
-            <span>Responde con base en los chunks del proyecto</span>
+            <strong>EDIFICA</strong>
+            <small>Ruta de Emprendimiento</small>
           </div>
-          <div class="status" id="statusBadge">Verificando backend…</div>
-        </header>
+        </button>
+        <button class="nav-item" data-question="¿Qué es TOP SPEAKERS y qué experiencias ofrece?" id="navTopSpeakers">
+          <span class="nav-icon nav-icon--speakers">🎤</span>
+          <div>
+            <strong>TOP SPEAKERS</strong>
+            <small>Conferencistas y experiencias</small>
+          </div>
+        </button>
+        <button class="nav-item" data-question="¿Qué es el programa NODUS y para quién está dirigido?" id="navNodus">
+          <span class="nav-icon nav-icon--nodus">🧠</span>
+          <div>
+            <strong>NODUS</strong>
+            <small>Liderazgo emprendedor</small>
+          </div>
+        </button>
+      </nav>
 
-        <div class="suggestions" id="suggestions"></div>
+      <div class="sidebar-divider"></div>
 
-        <div class="messages" id="messages" aria-live="polite">
-          <article class="message bot">
-            <div class="bubble">
-              ¡Hola! Estoy listo para ayudarte. Puedes escribir una pregunta o elegir una sugerencia.
-            </div>
-          </article>
+      <nav class="sidebar-nav" aria-label="Temas adicionales">
+        <span class="nav-label">Explorar</span>
+        <button class="nav-item nav-item--compact" data-question="¿Qué es la pobreza oculta?" id="navPobreza">
+          <span class="nav-icon">💡</span>
+          <span>Pobreza oculta</span>
+        </button>
+        <button class="nav-item nav-item--compact" data-question="¿Cómo puedo ser voluntario o mentor?"
+          id="navVoluntario">
+          <span class="nav-icon">🤝</span>
+          <span>Voluntariado</span>
+        </button>
+        <button class="nav-item nav-item--compact" data-question="¿Cuántas familias han ayudado?" id="navImpacto">
+          <span class="nav-icon">📊</span>
+          <span>Impacto social</span>
+        </button>
+        <button class="nav-item nav-item--compact" data-question="¿Cómo contactar a Colombia Comparte?"
+          id="navContacto">
+          <span class="nav-icon">📬</span>
+          <span>Contacto</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-indicator" id="statusBadge">
+          <span class="status-dot"></span>
+          <span class="status-text">Verificando backend…</span>
         </div>
+        <div class="sidebar-links">
+          <a href="https://colombiacomparte.com" target="_blank" rel="noopener" id="linkWebsite">🌐 Web</a>
+          <a href="https://youtube.com/@colombiacomparte" target="_blank" rel="noopener" id="linkYoutube">▶️ YouTube</a>
+        </div>
+      </div>
+    </aside>
 
-        <form class="composer" id="chatForm">
+    <!-- Mobile header -->
+    <header class="mobile-header" id="mobileHeader">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <img src="./assets/logo-latinoamerica-comparte.png" alt="Logo" class="mobile-logo" />
+      <div class="status-indicator status-indicator--mobile" id="statusBadgeMobile">
+        <span class="status-dot"></span>
+      </div>
+    </header>
+
+    <!-- Chat area -->
+    <main class="chat-area" id="chatArea">
+      <div class="chat-welcome" id="chatWelcome">
+        <img src="./assets/logo-latinoamerica-comparte.png" alt="Latinoamérica Comparte" class="welcome-logo" />
+        <h1 class="welcome-title">
+          <span class="welcome-greeting">¡Hola! 👋</span>
+          Soy el asistente de <span class="brand-highlight">Colombia Comparte</span>
+        </h1>
+        <p class="welcome-desc">
+          Puedo responder preguntas sobre la fundación, sus programas <strong>EDIFICA</strong>, <strong>TOP
+            SPEAKERS</strong>, <strong>NODUS</strong>, formas de colaborar, impacto social y más. Escribe una pregunta o
+          selecciona un tema del panel.
+        </p>
+        <div class="quick-chips" id="quickChips">
+          <button class="chip" data-question="¿Qué es la pobreza oculta?" id="chipPobreza">¿Qué es la pobreza
+            oculta?</button>
+          <button class="chip" data-question="¿Qué programas tienen para empresas?" id="chipEmpresas">Programas para
+            empresas</button>
+          <button class="chip" data-question="¿Cómo puedo ser voluntario o mentor?" id="chipVoluntario">Ser voluntario o
+            mentor</button>
+          <button class="chip" data-question="¿Cuántas familias han ayudado?" id="chipFamilias">Impacto y
+            familias</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <form class="composer" id="chatForm">
+        <div class="composer-inner">
           <label class="sr-only" for="questionInput">Escribe tu pregunta</label>
-          <textarea
-            id="questionInput"
-            rows="1"
-            maxlength="1200"
-            placeholder="Ejemplo: ¿Qué es EDIFICA?"
-            required
-          ></textarea>
-          <button type="submit" id="sendButton">Enviar</button>
-        </form>
-      </section>
+          <textarea id="questionInput" rows="1" maxlength="1200"
+            placeholder="Escribe tu pregunta sobre Colombia Comparte..." required></textarea>
+          <button type="submit" id="sendButton" aria-label="Enviar pregunta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" width="20" height="20">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="composer-hint">Chatbot RAG — respuestas basadas en documentos reales de Colombia Comparte</p>
+      </form>
     </main>
+  </div>
 
-    <template id="sourceTemplate">
-      <details class="source-card">
-        <summary></summary>
-        <p class="source-meta"></p>
-        <p class="source-text"></p>
-      </details>
-    </template>
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <script src="./app.js"></script>
-  </body>
+  <template id="sourceTemplate">
+    <details class="source-card">
+      <summary></summary>
+      <p class="source-meta"></p>
+      <p class="source-text"></p>
+    </details>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+
 </html>
