@@ -5,18 +5,18 @@
 const API_BASE = "http://127.0.0.1:8000";
 
 // ── DOM References ────────────────────────────────────────
-const form           = document.getElementById("chatForm");
-const input          = document.getElementById("questionInput");
-const sendButton     = document.getElementById("sendButton");
-const messagesEl     = document.getElementById("messages");
-const chatWelcome    = document.getElementById("chatWelcome");
-const quickChips     = document.getElementById("quickChips");
-const statusBadge    = document.getElementById("statusBadge");
-const statusMobile   = document.getElementById("statusBadgeMobile");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("questionInput");
+const sendButton = document.getElementById("sendButton");
+const messagesEl = document.getElementById("messages");
+const chatWelcome = document.getElementById("chatWelcome");
+const quickChips = document.getElementById("quickChips");
+const statusBadge = document.getElementById("statusBadge");
+const statusMobile = document.getElementById("statusBadgeMobile");
 const sourceTemplate = document.getElementById("sourceTemplate");
-const sidebar        = document.getElementById("sidebar");
+const sidebar = document.getElementById("sidebar");
 const sidebarOverlay = document.getElementById("sidebarOverlay");
-const menuToggle     = document.getElementById("menuToggle");
+const menuToggle = document.getElementById("menuToggle");
 
 const fallbackSuggestions = [
   "¿Qué es la pobreza oculta?",

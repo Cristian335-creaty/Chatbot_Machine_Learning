@@ -22,29 +22,35 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <img src="./assets/logo.jpeg" alt="Latinoamérica Comparte" class="sidebar-logo" id="sidebarLogo" />
+        <img src="./assets/logo.png" alt="Latinoamérica Comparte" class="sidebar-logo" id="sidebarLogo" />
         <h2 class="sidebar-title">Colombia Comparte</h2>
         <p class="sidebar-subtitle">Asistente RAG Inteligente</p>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Programas clave">
+      <nav class="sidebar-nav sidebar-nav--programs" aria-label="Programas clave">
         <span class="nav-label">Programas Clave</span>
         <button class="nav-item" data-question="¿Qué es el programa EDIFICA y cómo funciona?" id="navEdifica">
-          <span class="nav-icon nav-icon--edifica">🏗️</span>
+          <span class="nav-icon">
+            <img src="assets/edifica.png" alt="EDIFICA">
+          </span>
           <div>
             <strong>EDIFICA</strong>
             <small>Ruta de Emprendimiento</small>
           </div>
         </button>
         <button class="nav-item" data-question="¿Qué es TOP SPEAKERS y qué experiencias ofrece?" id="navTopSpeakers">
-          <span class="nav-icon nav-icon--speakers">🎤</span>
+          <span class="nav-icon">
+            <img src="assets/SPEAKERS.png" alt="TOP SPEAKERS">
+          </span>
           <div>
             <strong>TOP SPEAKERS</strong>
             <small>Conferencistas y experiencias</small>
           </div>
         </button>
         <button class="nav-item" data-question="¿Qué es el programa NODUS y para quién está dirigido?" id="navNodus">
-          <span class="nav-icon nav-icon--nodus">🧠</span>
+          <span class="nav-icon">
+            <img src="assets/nodus.png" alt="NODUS">
+          </span>
           <div>
             <strong>NODUS</strong>
             <small>Liderazgo emprendedor</small>
@@ -54,24 +60,32 @@
 
       <div class="sidebar-divider"></div>
 
-      <nav class="sidebar-nav" aria-label="Temas adicionales">
+      <nav class="sidebar-nav sidebar-nav--explore" aria-label="Temas adicionales">
         <span class="nav-label">Explorar</span>
         <button class="nav-item nav-item--compact" data-question="¿Qué es la pobreza oculta?" id="navPobreza">
-          <span class="nav-icon">💡</span>
+          <span class="nav-icon">
+            <img src="assets/pobreza.png" alt="Pobreza">
+          </span>
           <span>Pobreza oculta</span>
         </button>
         <button class="nav-item nav-item--compact" data-question="¿Cómo puedo ser voluntario o mentor?"
           id="navVoluntario">
-          <span class="nav-icon">🤝</span>
+          <span class="nav-icon">
+            <img src="assets/voluntariado.png" alt="Voluntariado">
+          </span>
           <span>Voluntariado</span>
         </button>
         <button class="nav-item nav-item--compact" data-question="¿Cuántas familias han ayudado?" id="navImpacto">
-          <span class="nav-icon">📊</span>
+          <span class="nav-icon">
+            <img src="assets/impacto.png" alt="Impacto">
+          </span>
           <span>Impacto social</span>
         </button>
         <button class="nav-item nav-item--compact" data-question="¿Cómo contactar a Colombia Comparte?"
           id="navContacto">
-          <span class="nav-icon">📬</span>
+          <span class="nav-icon">
+            <img src="assets/contacto.png" alt="Contacto">
+          </span>
           <span>Contacto</span>
         </button>
       </nav>
@@ -82,8 +96,14 @@
           <span class="status-text">Verificando backend…</span>
         </div>
         <div class="sidebar-links">
-          <a href="https://colombiacomparte.com" target="_blank" rel="noopener" id="linkWebsite">🌐 Web</a>
-          <a href="https://youtube.com/@colombiacomparte" target="_blank" rel="noopener" id="linkYoutube">▶️ YouTube</a>
+          <a href="https://colombiacomparte.com" target="_blank" rel="noopener" id="linkWebsite">
+            <img src="assets/web.png" alt="Web" style="display:flex; margin:0 auto;">
+            <span>Web</span>
+          </a>
+          <a href="https://youtube.com/@colombiacomparte" target="_blank" rel="noopener" id="linkYoutube">
+            <img src="assets/youtube.png" alt="YouTube" style="display:flex; margin:0 auto;">
+            <span>YouTube</span>
+          </a>
         </div>
       </div>
     </aside>
@@ -93,7 +113,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
-      <img src="./assets/logo-latinoamerica-comparte.png" alt="Logo" class="mobile-logo" />
+      <img src="./assets/logo_colombia.png" alt="Logo" class="mobile-logo" />
       <div class="status-indicator status-indicator--mobile" id="statusBadgeMobile">
         <span class="status-dot"></span>
       </div>
@@ -102,9 +122,9 @@
     <!-- Chat area -->
     <main class="chat-area" id="chatArea">
       <div class="chat-welcome" id="chatWelcome">
-        <img src="./assets/logo-latinoamerica-comparte.png" alt="Latinoamérica Comparte" class="welcome-logo" />
+        <img src="./assets/logo_colombia.png" alt="Latinoamérica Comparte" class="welcome-logo" />
         <h1 class="welcome-title">
-          <span class="welcome-greeting">¡Hola! 👋</span>
+          <span class="welcome-greeting">¡Hola! </span>
           Soy el asistente de <span class="brand-highlight">Colombia Comparte</span>
         </h1>
         <p class="welcome-desc">

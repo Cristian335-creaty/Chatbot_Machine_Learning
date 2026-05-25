@@ -179,6 +179,25 @@ class RAGService:
         assert self.df is not None
         assert self.vectors is not None
 
+        import re
+        question = re.sub(r"[^\w\s]", "", question.lower()).strip()
+
+        synonyms = {
+            "donar": "donaciones colaboracion ayuda",
+            "donacion": "donaciones colaboracion ayuda",
+            "empresa": "empresas portafolio empresarial",
+            "liderazgo": "nodus liderazgo empresarial",
+            "emprender": "edifica emprendimiento negocio",
+            "trabajo": "empleabilidad reconstruccion economica",
+            "voluntario": "voluntariado mentoria apoyo",
+            "familias": "pobreza oculta reconstruccion economica",
+            "emprendedor": "edifica negocio emprendimiento",
+        }
+
+        for key, expansion in synonyms.items():
+            if key in question:
+                question += f" {expansion}"
+
         requested_top_k = top_k or settings.top_k
         safe_top_k = max(1, min(int(requested_top_k), len(self.df)))
 
@@ -218,22 +237,32 @@ class RAGService:
 
         if weak_match:
             answer = (
-                "No encontré un fragmento suficientemente cercano para responder con seguridad. "
-                "Prueba reformulando la pregunta o usando una de las preguntas sugeridas."
+                "No encontré información suficiente en la base de conocimiento para responder "
+                "con precisión a tu consulta. Por favor, intenta reformular la pregunta o realiza"
+                " una consulta relacionada con Colombia Comparte, sus programas, voluntariado, "
+                "mentorías, contacto institucional o el programa EDIFICA."
             )
+
         else:
             best = results[0]
-            answer = (
-                "Con base en la información disponible de Colombia Comparte:\n\n"
-                f"{best['texto']}"
-            )
+
+            if best["score"] < 0.35:
+                answer = (
+                    "No encontré información suficiente en la base de conocimiento para responder "
+                    "con precisión a tu consulta. Por favor, intenta reformular la pregunta o realiza"
+                    " una consulta relacionada con Colombia Comparte, sus programas, voluntariado, "
+                    "mentorías, contacto institucional o el programa EDIFICA."
+                )
+
+            else:
+                answer = best["texto"]
 
         return {
             "answer": answer,
             "sources": results,
             "retrieval_backend": self.retrieval_backend,
             "weak_match": weak_match,
-        }
+    }
 
     def status(self) -> dict[str, Any]:
         chunks = int(len(self.df)) if self.df is not None else 0
@@ -243,4 +272,4 @@ class RAGService:
             "chunks_loaded": chunks,
             "retrieval_backend": self.retrieval_backend,
             "artifacts_ready": self.artifacts_ready,
-        }
+    }
